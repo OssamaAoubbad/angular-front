@@ -1,0 +1,53 @@
+<div class="chat-container">
+  <div class="chat-header">
+    <div class="header-left">
+      <button class="btn-back" (click)="goBack()">← Retour</button>
+      <h1>{{ agentName() }}</h1>
+    </div>
+    <button class="btn-profile" (click)="goToProfile()">Mon Profil</button>
+  </div>
+
+  <div class="chat-content">
+    <div class="messages-container" #messagesContainer>
+      <div *ngFor="let message of messages()" class="message" [class.user]="message.sender === 'user'" [class.ai]="message.sender === 'ai'">
+        <div class="message-bubble">
+          <p>{{ message.content }}</p>
+          <small class="message-time">
+            {{ message.timestamp | date:'HH:mm' }}
+          </small>
+        </div>
+      </div>
+
+      <div *ngIf="isLoading()" class="message ai loading">
+        <div class="message-bubble">
+          <div class="typing-indicator">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chat-input-area">
+    <form (ngSubmit)="sendMessage()" class="message-form">
+      <textarea
+        [(ngModel)]="newMessage"
+        name="message"
+        (keypress)="onKeyPress($event)"
+        placeholder="Écrivez votre message ici... (Entrée pour envoyer)"
+        class="message-input"
+        [disabled]="isLoading()"
+        rows="1"
+      ></textarea>
+      <button
+        type="submit"
+        class="btn-send"
+        [disabled]="isLoading() || !newMessage().trim()"
+      >
+        Envoyer
+      </button>
+    </form>
+  </div>
+</div>

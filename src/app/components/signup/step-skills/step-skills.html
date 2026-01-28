@@ -1,0 +1,54 @@
+<div class="step-container">
+  <h2>Compétences</h2>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="technical">Compétences Techniques</label>
+      <textarea
+        id="technical"
+        formControlName="technical"
+        placeholder="ex: Python, JavaScript, SQL..."
+        class="form-input"
+        rows="3"
+      ></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="languages">Langues</label>
+      <textarea
+        id="languages"
+        formControlName="languages"
+        placeholder="ex: Français (natif), Anglais (courant)..."
+        class="form-input"
+        rows="3"
+      ></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="softSkills">Compétences Transversales</label>
+      <textarea
+        id="softSkills"
+        formControlName="softSkills"
+        placeholder="ex: Communication, Leadership, Travail d'équipe..."
+        class="form-input"
+        rows="3"
+      ></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="tools">Outils & Logiciels</label>
+      <textarea
+        id="tools"
+        formControlName="tools"
+        placeholder="ex: Git, Docker, AWS..."
+        class="form-input"
+        rows="3"
+      ></textarea>
+    </div>
+
+    <div class="button-group">
+      <button type="submit" class="btn btn-primary">
+        Terminer l'inscription
+      </button>
+    </div>
+  </form>
+</div>

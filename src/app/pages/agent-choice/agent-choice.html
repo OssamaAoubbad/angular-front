@@ -1,0 +1,45 @@
+<div class="agent-choice-page">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="page-header-content">
+      <h1 class="text-title-3xl">Choisissez votre Assistant IA</h1>
+      <p class="text-body-sm" style="color: var(--color-text-secondary); margin-top: 8px;">
+        Sélectionnez l'assistant qui correspond à vos besoins d'apprentissage et d'orientation professionnelle.
+      </p>
+    </div>
+  </div>
+
+  <!-- Agents Grid -->
+  <div class="agents-container">
+    <div
+      *ngFor="let agent of agents"
+      class="agent-card card card-interactive"
+      [class.card-selected]="selectedAgent()?.id === agent.id"
+      (click)="selectAgent(agent)"
+    >
+      <!-- Agent Icon -->
+      <div class="agent-icon">{{ agent.icon }}</div>
+
+      <!-- Agent Name -->
+      <h3 class="agent-name text-title-xl">{{ agent.name }}</h3>
+
+      <!-- Agent Description -->
+      <p class="agent-description text-body-sm">
+        {{ agent.description }}
+      </p>
+
+      <!-- Specialties -->
+      <div class="specialties-list">
+        <span *ngFor="let specialty of agent.specialties" class="badge badge-primary">
+          {{ specialty }}
+        </span>
+      </div>
+
+      <!-- Select Button -->
+      <button class="btn btn-primary btn-block">
+        Choisir cet assistant
+      </button>
+    </div>
+  </div>
+</div>
+

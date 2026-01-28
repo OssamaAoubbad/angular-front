@@ -1,0 +1,87 @@
+<div class="step-container">
+  <h2>Informations Personnelles</h2>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="firstName">Prénom *</label>
+      <input
+        type="text"
+        id="firstName"
+        formControlName="firstName"
+        placeholder="Entrez votre prénom"
+        class="form-input"
+      />
+      <div class="error" *ngIf="form.get('firstName')?.hasError('required') && form.get('firstName')?.touched">
+        Le prénom est requis
+      </div>
+      <div class="error" *ngIf="form.get('firstName')?.hasError('minlength') && form.get('firstName')?.touched">
+        Au moins 2 caractères
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="lastName">Nom *</label>
+      <input
+        type="text"
+        id="lastName"
+        formControlName="lastName"
+        placeholder="Entrez votre nom"
+        class="form-input"
+      />
+      <div class="error" *ngIf="form.get('lastName')?.hasError('required') && form.get('lastName')?.touched">
+        Le nom est requis
+      </div>
+      <div class="error" *ngIf="form.get('lastName')?.hasError('minlength') && form.get('lastName')?.touched">
+        Au moins 2 caractères
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email *</label>
+      <input
+        type="email"
+        id="email"
+        formControlName="email"
+        placeholder="Entrez votre email"
+        class="form-input"
+      />
+      <div class="error" *ngIf="form.get('email')?.hasError('required') && form.get('email')?.touched">
+        L'email est requis
+      </div>
+      <div class="error" *ngIf="form.get('email')?.hasError('email') && form.get('email')?.touched">
+        Format d'email invalide
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="country">Pays *</label>
+      <input
+        type="text"
+        id="country"
+        formControlName="country"
+        placeholder="Entrez votre pays"
+        class="form-input"
+      />
+      <div class="error" *ngIf="form.get('country')?.hasError('required') && form.get('country')?.touched">
+        Le pays est requis
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="city">Ville *</label>
+      <input
+        type="text"
+        id="city"
+        formControlName="city"
+        placeholder="Entrez votre ville"
+        class="form-input"
+      />
+      <div class="error" *ngIf="form.get('city')?.hasError('required') && form.get('city')?.touched">
+        La ville est requise
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary" [disabled]="!form.valid">
+      Suivant
+    </button>
+  </form>
+</div>

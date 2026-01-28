@@ -1,0 +1,65 @@
+<div class="step-container">
+  <h2>Éducation</h2>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="level">Niveau d'éducation</label>
+      <select id="level" formControlName="level" class="form-input">
+        <option value="">-- Sélectionnez --</option>
+        <option value="bac">Baccalauréat</option>
+        <option value="licence">Licence</option>
+        <option value="master">Master</option>
+        <option value="doctorat">Doctorat</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="field">Domaine d'étude</label>
+      <input
+        type="text"
+        id="field"
+        formControlName="field"
+        placeholder="ex: Informatique, Mathématiques..."
+        class="form-input"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="school">École / Université</label>
+      <input
+        type="text"
+        id="school"
+        formControlName="school"
+        placeholder="Nom de votre établissement"
+        class="form-input"
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="diplomas">Diplômes</label>
+      <textarea
+        id="diplomas"
+        formControlName="diplomas"
+        placeholder="Listez vos diplômes"
+        class="form-input"
+        rows="3"
+      ></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="strongSubjects">Matières fortes</label>
+      <textarea
+        id="strongSubjects"
+        formControlName="strongSubjects"
+        placeholder="Vos sujets les plus forts"
+        class="form-input"
+        rows="3"
+      ></textarea>
+    </div>
+
+    <div class="button-group">
+      <button type="submit" class="btn btn-primary">
+        Suivant
+      </button>
+    </div>
+  </form>
+</div>

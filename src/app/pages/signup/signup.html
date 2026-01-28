@@ -1,0 +1,57 @@
+<div class="signup-container">
+  <div class="signup-wrapper">
+    <div class="progress-bar">
+      <div class="progress-steps">
+        <div class="step" [class.active]="currentStep() >= 1" [class.completed]="currentStep() > 1">
+          <div class="step-number">1</div>
+          <div class="step-label">Informations</div>
+        </div>
+        <div class="step-connector" [class.completed]="currentStep() > 1"></div>
+        
+        <div class="step" [class.active]="currentStep() >= 2" [class.completed]="currentStep() > 2">
+          <div class="step-number">2</div>
+          <div class="step-label">Éducation</div>
+        </div>
+        <div class="step-connector" [class.completed]="currentStep() > 2"></div>
+        
+        <div class="step" [class.active]="currentStep() >= 3" [class.completed]="currentStep() > 3">
+          <div class="step-number">3</div>
+          <div class="step-label">Compétences</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="steps-container">
+      <!-- Étape 1: Informations Personnelles -->
+      <div *ngIf="currentStep() === 1" class="step-content">
+        <app-step-personal-info
+          [initialData]="profile().personal"
+          (next)="onPersonalInfoNext($event)"
+        ></app-step-personal-info>
+      </div>
+
+      <!-- Étape 2: Éducation -->
+      <div *ngIf="currentStep() === 2" class="step-content">
+        <app-step-education
+          [initialData]="profile().education"
+          (next)="onEducationNext($event)"
+        ></app-step-education>
+      </div>
+
+      <!-- Étape 3: Compétences -->
+      <div *ngIf="currentStep() === 3" class="step-content">
+        <app-step-skills
+          [initialData]="profile().skills"
+          (next)="onSkillsSubmit($event)"
+        ></app-step-skills>
+      </div>
+
+      <!-- Bouton Retour -->
+      <div class="navigation" *ngIf="currentStep() > 1">
+        <button type="button" class="btn btn-secondary" (click)="goBack()">
+          ← Précédent
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

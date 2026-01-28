@@ -1,0 +1,90 @@
+﻿<div class="profile-container">
+  <div class="profile-header">
+    <div class="header-left">
+      <button class="btn-back" (click)="goBack()">← Retour</button>
+      <h1>Mon Profil</h1>
+    </div>
+    <div class="header-right">
+      <button class="btn btn-edit" (click)="editProfile()">Modifier</button>
+      <button class="btn btn-logout" (click)="logout()">Déconnexion</button>
+    </div>
+  </div>
+
+  <ng-container *ngIf="profile() as p">
+    <div class="profile-content">
+      <section class="profile-section">
+        <h2>📋 Informations Personnelles</h2>
+        <div class="info-grid">
+          <div class="info-item">
+            <label>Prénom</label>
+            <p>{{ p.personal.firstName }}</p>
+          </div>
+          <div class="info-item">
+            <label>Nom</label>
+            <p>{{ p.personal.lastName }}</p>
+          </div>
+          <div class="info-item">
+            <label>Email</label>
+            <p>{{ p.personal.email }}</p>
+          </div>
+          <div class="info-item">
+            <label>Pays</label>
+            <p>{{ p.personal.country }}</p>
+          </div>
+          <div class="info-item">
+            <label>Ville</label>
+            <p>{{ p.personal.city }}</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="profile-section" *ngIf="p.education">
+        <h2>🎓 Éducation</h2>
+        <div class="info-grid">
+          <div class="info-item" *ngIf="p.education.level">
+            <label>Niveau d'éducation</label>
+            <p>{{ p.education.level }}</p>
+          </div>
+          <div class="info-item" *ngIf="p.education.field">
+            <label>Domaine d'étude</label>
+            <p>{{ p.education.field }}</p>
+          </div>
+          <div class="info-item" *ngIf="p.education.school">
+            <label>École / Université</label>
+            <p>{{ p.education.school }}</p>
+          </div>
+          <div class="info-item full-width" *ngIf="p.education.diplomas">
+            <label>Diplômes</label>
+            <p>{{ p.education.diplomas }}</p>
+          </div>
+          <div class="info-item full-width" *ngIf="p.education.strongSubjects">
+            <label>Matières fortes</label>
+            <p>{{ p.education.strongSubjects }}</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="profile-section" *ngIf="p.skills">
+        <h2>💡 Compétences</h2>
+        <div class="info-grid">
+          <div class="info-item full-width" *ngIf="p.skills.technical">
+            <label>Compétences Techniques</label>
+            <p>{{ p.skills.technical }}</p>
+          </div>
+          <div class="info-item full-width" *ngIf="p.skills.languages">
+            <label>Langues</label>
+            <p>{{ p.skills.languages }}</p>
+          </div>
+          <div class="info-item full-width" *ngIf="p.skills.softSkills">
+            <label>Compétences Transversales</label>
+            <p>{{ p.skills.softSkills }}</p>
+          </div>
+          <div class="info-item full-width" *ngIf="p.skills.tools">
+            <label>Outils & Logiciels</label>
+            <p>{{ p.skills.tools }}</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </ng-container>
+</div>
